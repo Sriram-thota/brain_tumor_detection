@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Brain Tumor Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🧠 Brain Tumor Detection</h1>
+        <p class="subtitle">Upload an MRI scan to detect tumor type with confidence score</p>
+    </div>
+
+    <div class="upload-area">
+        <div id="dropArea" class="drop-area">
+            <p>Drag & drop an MRI image here, or</p>
+            <button id="browseBtn" type="button">Browse</button>
+            <input id="fileInput" type="file" name="file" accept="image/*" style="display:none">
+        </div>
+
+        <div class="preview-area">
+            <img id="preview" class="preview-img" src="#" alt="Preview" />
+        </div>
+
+        <div class="actions">
+            <button id="predictBtn" type="button" class="primary">Predict</button>
+            <span id="spinner" class="spinner" aria-hidden="true">⏳ Predicting...</span>
+        </div>
+    </div>
+    <div id="result" class="result-card">
+        {% if prediction %}
+        <div class="result-content">
+            <div class="result-left">
+                <img src="{{ image_path }}" class="result-image">
+            </div>
+            <div class="result-right">
+                <h2>Prediction</h2>
+                <p class="prediction-text">{{ prediction }}</p>
+                <p class="confidence-text">Confidence: <strong>{{ confidence }}%</strong></p>
+                <div class="confidence-bar">
+                    <div class="confidence-fill" style="width: {{ confidence }}%"></div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</div>
+
+</body>
+</html>
